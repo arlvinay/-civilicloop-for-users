@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "landing-bg",
+      "description": "Lush green valley with a clean river, representing a healthy environment.",
+      "imageUrl": "https://picsum.photos/seed/ecohaulbg/1920/1080",
+      "imageHint": "green valley"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a user named Alex.",
+      "imageUrl": "https://picsum.photos/seed/alex/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "waste-photo-1",
+      "description": "A pile of plastic bottles for pickup.",
+      "imageUrl": "https://picsum.photos/seed/wasteplastic/600/400",
+      "imageHint": "plastic bottles"
+    },
+    {
+      "id": "map-placeholder",
+      "description": "A generic city map view.",
+      "imageUrl": "https://picsum.photos/seed/map/800/600",
+      "imageHint": "city map"
+    },
+    {
+      "id": "reward-tree",
+      "description": "A sapling being planted.",
+      "imageUrl": "https://picsum.photos/seed/tree/400/300",
+      "imageHint": "sapling plant"
+    },
+    {
+      "id": "reward-discount",
+      "description": "A coffee cup, representing a cafe discount.",
+      "imageUrl": "https://picsum.photos/seed/coffee/400/300",
+      "imageHint": "coffee cup"
+    },
+    {
+      "id": "reward-compost",
+      "description": "A bag of compost.",
+      "imageUrl": "https://picsum.photos/seed/compost/400/300",
+      "imageHint": "compost bag"
+    },
+    {
+      "id": "reward-produce",
+      "description": "A box of fresh vegetables.",
+      "imageUrl": "https://picsum.photos/seed/produce/400/300",
+      "imageHint": "vegetable box"
+    }
+  ]
 }
