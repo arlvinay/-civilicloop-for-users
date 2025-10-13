@@ -17,7 +17,7 @@ export default function AppLayout({
 }>) {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar variant='inset' collapsible='icon'>
         <SidebarHeader>
           <Logo />
         </SidebarHeader>
@@ -35,7 +35,7 @@ export default function AppLayout({
             </div>
             <UserNav />
         </header>
-        <main className="flex-1 p-4 lg:p-6 bg-background">
+        <main className="flex-1 p-4 lg:p-6 bg-background/95">
             {children}
         </main>
       </SidebarInset>

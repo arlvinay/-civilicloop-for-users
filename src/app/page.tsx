@@ -17,19 +17,19 @@ export default function LoginPage() {
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
             <Logo />
-            <h1 className="text-3xl font-bold mt-4 font-headline">Welcome to EcoHaul</h1>
-            <p className="text-balance text-muted-foreground">Your partner in sustainable waste management</p>
+            <h1 className="text-3xl font-bold mt-4 font-headline">Welcome to SmartWasteOS</h1>
+            <p className="text-balance text-muted-foreground">The future of intelligent waste management</p>
           </div>
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">Login</CardTitle>
-              <CardDescription>Enter your email below to login to your account. For demo, just click login.</CardDescription>
+              <CardTitle className="text-2xl">Citizen Login</CardTitle>
+              <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4">
                 <div className="grid gap-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="m@example.com" defaultValue="alex@example.com" />
+                  <Input id="email" type="email" placeholder="m@example.com" defaultValue="citizen@example.com" />
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center">
@@ -49,7 +49,7 @@ export default function LoginPage() {
               </div>
               <div className="mt-4 text-center text-sm">
                 Don&apos;t have an account?{' '}
-                <Link href="/signup" className="underline">
+                <Link href="#" className="underline">
                   Sign up
                 </Link>
               </div>
@@ -67,7 +67,11 @@ export default function LoginPage() {
             className="object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-background/10" />
+        <div className="absolute bottom-8 left-8 right-8 text-white">
+            <h2 className="text-3xl font-bold">A Cleaner City, Together.</h2>
+            <p className="text-lg mt-2 text-white/80">Real-time tracking and transparent communication for efficient waste management.</p>
+        </div>
       </div>
     </div>
   );

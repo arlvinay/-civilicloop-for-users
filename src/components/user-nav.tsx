@@ -9,25 +9,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
 } from '@/components/ui/dropdown-menu';
 import { useUser } from '@/context/user-provider';
 import Link from 'next/link';
-import { User, Truck, LogOut, Settings, Award } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 
 export function UserNav() {
-  const { user, role, setRole } = useUser();
+  const { user } = useUser();
 
   if (!user) {
     return null;
   }
-
-  const handleRoleChange = (value: string) => {
-    if (value === 'generator' || value === 'collector') {
-      setRole(value);
-    }
-  };
 
   return (
     <DropdownMenu>
@@ -47,30 +39,11 @@ export function UserNav() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={role} onValueChange={handleRoleChange}>
-            <DropdownMenuRadioItem value="generator">
-                <User className="mr-2 h-4 w-4" />
-                <span>Generator</span>
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="collector">
-                <Truck className="mr-2 h-4 w-4" />
-                <span>Collector</span>
-            </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
             <span>Settings</span>
           </DropdownMenuItem>
-          {role === 'generator' && (
-            <DropdownMenuItem asChild>
-              <Link href="/rewards">
-                <Award className="mr-2 h-4 w-4" />
-                <span>Rewards ({user.points} pts)</span>
-              </Link>
-            </DropdownMenuItem>
-          )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

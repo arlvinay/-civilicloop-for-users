@@ -3,8 +3,10 @@ import { Recycle } from 'lucide-react';
 export function Logo({ className }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      <Recycle className="h-8 w-8 text-primary" />
-      <h1 className="text-2xl font-bold text-primary font-headline">EcoHaul</h1>
+      <div className="bg-primary text-primary-foreground p-2 rounded-lg">
+        <Recycle className="h-6 w-6" />
+      </div>
+      <h1 className="text-2xl font-bold text-primary font-headline">SmartWasteOS</h1>
     </div>
   );
 }

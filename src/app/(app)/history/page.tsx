@@ -14,62 +14,54 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { WasteIcon } from '@/components/waste-icon';
 import { mockPickups } from '@/lib/mock-data';
 import { format } from 'date-fns';
+import { CheckCircle2, AlertCircle, Clock } from 'lucide-react';
 
 export default function HistoryPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Pickup History</CardTitle>
-        <CardDescription>A complete log of all your pickup requests.</CardDescription>
+        <CardTitle>Service History</CardTitle>
+        <CardDescription>A complete log of all your past collections and reported issues.</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Pickup Date</TableHead>
-              <TableHead>Waste Types</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Weight (kg)</TableHead>
-              <TableHead className="text-right">Points Earned</TableHead>
+              <TableHead>Date</TableHead>
+              <TableHead>Service Type</TableHead>
+              <TableHead>Details</TableHead>
+              <TableHead className="text-right">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {mockPickups.sort((a,b) => b.pickupDate.getTime() - a.pickupDate.getTime()).map((pickup) => (
               <TableRow key={pickup.id}>
                 <TableCell className="font-medium">{format(pickup.pickupDate, 'PP')}</TableCell>
+                <TableCell>Waste Collection</TableCell>
                 <TableCell>
-                  <div className="flex items-center gap-2">
-                    {pickup.wasteTypes.map((type) => (
-                      <WasteIcon key={type} type={type} className="h-5 w-5" />
-                    ))}
-                    <span className="md:hidden">
-                        {pickup.wasteTypes.length} type{pickup.wasteTypes.length > 1 ? 's' : ''}
-                    </span>
-                    <span className="hidden md:inline">
-                        {pickup.wasteTypes.join(', ')}
-                    </span>
-                  </div>
+                  {pickup.wasteTypes.join(', ')} ({pickup.quantityEstimate})
                 </TableCell>
-                <TableCell>
-                  <Badge 
-                    variant={
-                      pickup.status === 'completed' ? 'default' 
-                      : pickup.status === 'accepted' ? 'secondary'
-                      : pickup.status === 'cancelled' ? 'destructive'
-                      : 'outline'
-                    } 
-                    className="capitalize"
-                  >
-                    {pickup.status.replace('_', ' ')}
-                  </Badge>
+                <TableCell className="text-right">
+                    <Badge variant={pickup.status === 'completed' ? 'default' : 'outline'}>
+                        {pickup.status === 'completed' ? <CheckCircle2 className="mr-1 h-3 w-3" /> : <Clock className="mr-1 h-3 w-3" />}
+                        {pickup.status}
+                    </Badge>
                 </TableCell>
-                <TableCell>{pickup.estimatedWeightKg || '-'}</TableCell>
-                <TableCell className="text-right">{pickup.pointsEarned || '-'}</TableCell>
               </TableRow>
             ))}
+             <TableRow>
+                <TableCell className="font-medium">{format(new Date(), 'PP')}</TableCell>
+                <TableCell>Complaint Reported</TableCell>
+                <TableCell>Missed Pickup</TableCell>
+                <TableCell className="text-right">
+                    <Badge variant="destructive">
+                        <AlertCircle className="mr-1 h-3 w-3" />
+                        In Progress
+                    </Badge>
+                </TableCell>
+              </TableRow>
           </TableBody>
         </Table>
       </CardContent>

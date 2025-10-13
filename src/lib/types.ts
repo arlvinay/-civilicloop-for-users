@@ -1,4 +1,4 @@
-export type UserRole = 'generator' | 'collector';
+export type UserRole = 'generator' | 'collector' | 'admin';
 
 export interface UserProfile {
   uid: string;
@@ -6,13 +6,14 @@ export interface UserProfile {
   displayName: string | null;
   photoURL: string | null;
   role: UserRole;
-  points?: number;
   address?: string;
+  // Deprecated points
+  points?: number;
 }
 
-export type WasteType = 'Paper' | 'Plastic' | 'Glass' | 'E-waste' | 'Organic' | 'Metal';
+export type WasteType = 'Mixed Municipal Waste' | 'Recyclables' | 'Organic' | 'Hazardous';
 
-export type PickupStatus = 'requested' | 'accepted' | 'in_progress' | 'completed' | 'cancelled';
+export type PickupStatus = 'pending' | 'completed' | 'missed';
 
 export interface Pickup {
   id: string;
@@ -25,16 +26,33 @@ export interface Pickup {
   address: string;
   wasteTypes: WasteType[];
   quantityEstimate: string;
-  photoUrl?: string;
   estimatedWeightKg?: number;
-  pointsEarned?: number;
 }
 
-export interface Reward {
+export type ComplaintType = 'Missed Pickup' | 'Bin Overflowing' | 'Improper Collection' | 'Other';
+export type ComplaintStatus = 'Pending' | 'In Progress' | 'Resolved' | 'Rejected';
+
+export interface Complaint {
   id: string;
-  title: string;
+  userId: string;
+  type: ComplaintType;
   description: string;
-  pointsRequired: number;
-  imageUrl: string;
-  imageHint: string;
+  photoUrl?: string;
+  status: ComplaintStatus;
+  createdAt: Date;
+  resolvedAt?: Date;
+}
+
+export type VehicleStatus = 'On Duty' | 'Off Duty' | 'Breakdown' | 'Maintenance';
+
+export interface Vehicle {
+    id: string;
+    plateNumber: string;
+    driverName: string;
+    status: VehicleStatus;
+    currentLocation: {
+        lat: number;
+        lng: number;
+    };
+    routeId: string;
 }

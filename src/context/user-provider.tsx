@@ -7,7 +7,6 @@ import { mockUser } from '@/lib/mock-data';
 type UserContextType = {
   user: UserProfile | null;
   role: UserRole;
-  setRole: (role: UserRole) => void;
   isLoading: boolean;
 };
 
@@ -16,19 +15,11 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(mockUser);
   const [isLoading, setIsLoading] = useState(false);
-  const [role, setRoleState] = useState<UserRole>(mockUser.role);
-
-  const setRole = (newRole: UserRole) => {
-    setRoleState(newRole);
-    if (user) {
-      setUser({ ...user, role: newRole });
-    }
-  };
+  const role = user?.role || 'generator';
 
   const value = useMemo(() => ({
     user,
     role,
-    setRole,
     isLoading
   }), [user, role, isLoading]);
 

@@ -2,7 +2,6 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
@@ -13,8 +12,8 @@ export default function SignupPage() {
       <Card className="mx-auto max-w-sm">
         <CardHeader className="text-center">
           <Logo className="justify-center" />
-          <CardTitle className="text-2xl mt-4">Sign Up</CardTitle>
-          <CardDescription>Enter your information to create an account</CardDescription>
+          <CardTitle className="text-2xl mt-4">Create an Account</CardTitle>
+          <CardDescription>Enter your information to get started.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4">
@@ -29,10 +28,6 @@ export default function SignupPage() {
             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" />
-            </div>
-            <div className="flex items-center space-x-2">
-              <Checkbox id="is-collector" />
-              <Label htmlFor="is-collector">Register as a Waste Collector</Label>
             </div>
             <Button type="submit" className="w-full" asChild>
                 <Link href="/dashboard">Create an account</Link>
