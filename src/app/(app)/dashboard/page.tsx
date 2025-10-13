@@ -7,6 +7,17 @@ import { Badge } from '@/components/ui/badge';
 import { mockPickups, mockUser } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { summarizePickupHistory } from '@/ai/flows/summarize-pickup-history';
+import { unstable_cache as cache } from 'next/cache';
+
+const getAISummary = cache(
+  async (pickupHistory: string) => {
+    if (!pickupHistory) return { summary: null };
+    return summarizePickupHistory({ pickupHistory });
+  },
+  ['ai-summary'],
+  { revalidate: 3600 } // Cache for 1 hour
+);
+
 
 async function AIEmissionSummary() {
   // In a real app, you would fetch the user's full pickup history from the database
@@ -15,7 +26,9 @@ async function AIEmissionSummary() {
     .map((p) => `On ${format(p.pickupDate, 'PPP')}, collected ${p.estimatedWeightKg}kg of ${p.wasteTypes.join(', ')}.`)
     .join('\n');
   
-  if (!pickupHistoryText) {
+  const { summary } = await getAISummary(pickupHistoryText);
+
+  if (!summary) {
     return (
       <CardContent>
         <p className="text-sm text-muted-foreground">
@@ -24,8 +37,6 @@ async function AIEmissionSummary() {
       </CardContent>
     );
   }
-
-  const { summary } = await summarizePickupHistory({ pickupHistory: pickupHistoryText });
 
   return (
     <CardContent>
