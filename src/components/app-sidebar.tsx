@@ -24,15 +24,16 @@ export function AppSidebar() {
     <SidebarMenu>
       {citizenNav.map((item) => (
         <SidebarMenuItem key={item.name}>
-          <Link href={item.href} passHref legacyBehavior>
-            <SidebarMenuButton
-              isActive={pathname.startsWith(item.href)}
-              tooltip={item.name}
-            >
+          <SidebarMenuButton
+            asChild
+            isActive={pathname.startsWith(item.href)}
+            tooltip={item.name}
+          >
+            <Link href={item.href}>
               <item.icon />
               <span>{item.name}</span>
-            </SidebarMenuButton>
-          </Link>
+            </Link>
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
