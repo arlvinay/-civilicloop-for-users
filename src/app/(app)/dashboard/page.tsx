@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Bell, MapPin, MessageSquareWarning, Truck, Phone } from 'lucide-react';
+import { Bell, MapPin, MessageSquareWarning, Truck } from 'lucide-react';
 import { mockComplaints, mockVehicle } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
@@ -110,16 +110,6 @@ export default function DashboardPage() {
                     </CardFooter>
                 </Card>
             </div>
-
-            <Button
-                asChild
-                className="fixed bottom-6 left-6 h-16 w-16 rounded-full shadow-lg z-20 md:left-[calc(var(--sidebar-width-icon)+1.5rem)]"
-                size="icon"
-                >
-                <Link href="tel:1-800-555-0123" aria-label="Call Helpline">
-                    <Phone className="h-7 w-7" />
-                </Link>
-            </Button>
         </div>
     );
 }
