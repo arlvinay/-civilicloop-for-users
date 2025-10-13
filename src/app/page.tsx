@@ -41,7 +41,7 @@ export default function LoginPage() {
                   <Input id="password" type="password" defaultValue="password" />
                 </div>
                 <Button type="submit" className="w-full" asChild>
-                  <Link href="/dashboard">Login</Link>
+                  <Link href="/select-location">Login</Link>
                 </Button>
                 <Button variant="outline" className="w-full">
                   Login with Google
@@ -49,7 +49,7 @@ export default function LoginPage() {
               </div>
               <div className="mt-4 text-center text-sm">
                 Don&apos;t have an account?{' '}
-                <Link href="#" className="underline">
+                <Link href="/signup" className="underline">
                   Sign up
                 </Link>
               </div>
