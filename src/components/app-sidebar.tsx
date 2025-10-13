@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, History, MessageSquareWarning, Truck, Settings } from 'lucide-react';
+import { Home, History, MessageSquareWarning, Truck, Settings, Phone } from 'lucide-react';
 import {
   SidebarMenu,
   SidebarMenuItem,
@@ -15,6 +15,7 @@ const citizenNav = [
   { name: 'Register Complaint', href: '/register-complaint', icon: MessageSquareWarning },
   { name: 'Service History', href: '/service-history', icon: History },
   { name: 'Settings', href: '#', icon: Settings },
+  { name: 'Call Helpline', href: 'tel:1-800-555-0123', icon: Phone },
 ];
 
 export function AppSidebar() {
@@ -26,7 +27,7 @@ export function AppSidebar() {
         <SidebarMenuItem key={item.name}>
           <SidebarMenuButton
             asChild
-            isActive={pathname.startsWith(item.href)}
+            isActive={pathname.startsWith(item.href) && item.href !== '#'}
             tooltip={item.name}
           >
             <Link href={item.href}>
