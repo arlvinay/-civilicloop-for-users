@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
       <div className="bg-primary text-primary-foreground p-2 rounded-lg">
         <Recycle className="h-6 w-6" />
       </div>
-      <h1 className="text-2xl font-bold text-primary font-headline">SmartWasteOS</h1>
+      <h1 className="text-xl font-bold text-primary font-headline">SWATCHH BHARAT NAVAJEEVAN</h1>
     </div>
   );
 }
