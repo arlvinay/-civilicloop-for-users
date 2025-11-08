@@ -7,6 +7,10 @@ export interface UserProfile {
   photoURL: string | null;
   role: UserRole;
   address?: string;
+  location?: {
+    lat: number;
+    lng: number;
+  };
   // Deprecated points
   points?: number;
 }
@@ -55,4 +59,10 @@ export interface Vehicle {
         lng: number;
     };
     routeId: string;
+}
+
+export interface Route {
+    id: string;
+    name: string;
+    path: { lat: number, lng: number }[];
 }

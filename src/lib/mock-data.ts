@@ -1,4 +1,4 @@
-import type { UserProfile, Pickup, Complaint, Vehicle } from '@/lib/types';
+import type { UserProfile, Pickup, Complaint, Vehicle, Route } from '@/lib/types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const alexAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar-1');
@@ -10,6 +10,10 @@ export const mockUser: UserProfile = {
   photoURL: alexAvatar?.imageUrl || 'https://picsum.photos/seed/alex/100/100',
   role: 'generator', // 'generator' is the citizen role
   address: '123 Green St, Eco City, 12345',
+  location: {
+    lat: 34.055,
+    lng: -118.245,
+  }
 };
 
 export const mockPickups: Pickup[] = [
@@ -68,8 +72,22 @@ export const mockVehicle: Vehicle = {
     driverName: 'John Smith',
     status: 'On Duty',
     currentLocation: {
-        lat: 34.0522,
-        lng: -118.2437
+        lat: 34.0535,
+        lng: -118.244,
     },
     routeId: 'route-101'
+}
+
+export const mockRoute: Route = {
+    id: 'route-101',
+    name: 'Green Valley Run',
+    path: [
+        { lat: 34.0522, lng: -118.2437 }, // Start
+        { lat: 34.053, lng: -118.242 },
+        { lat: 34.054, lng: -118.243 },
+        { lat: 34.055, lng: -118.245 },
+        { lat: 34.054, lng: -118.246 },
+        { lat: 34.053, lng: -118.248 },
+        { lat: 34.052, lng: -118.250 }, // End
+    ]
 }
