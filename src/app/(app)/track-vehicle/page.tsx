@@ -1,4 +1,4 @@
-import { MapPlaceholder } from "@/components/map-placeholder"
+import { LiveMap } from "@/components/live-map"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { mockVehicle } from "@/lib/mock-data"
 import { Badge } from "@/components/ui/badge"
@@ -12,7 +12,7 @@ export default function TrackVehiclePage() {
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-grow">
                 <div className="lg:col-span-2 h-[400px] lg:h-full">
-                    <MapPlaceholder />
+                    <LiveMap />
                 </div>
                 <div className="lg:col-span-1">
                     <Card>
