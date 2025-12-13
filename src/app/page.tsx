@@ -17,7 +17,6 @@ export default function LoginPage() {
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
             <Logo />
-            <h1 className="text-3xl font-bold mt-4 font-headline">Welcome to SmartWasteOS</h1>
             <p className="text-balance text-muted-foreground">The future of intelligent waste management</p>
           </div>
           <Card>
