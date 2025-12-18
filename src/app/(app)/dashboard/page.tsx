@@ -14,6 +14,7 @@ function NotificationCard({ title, description, time, icon: Icon }: { title: str
         <div className="flex items-start gap-4">
             <div className="bg-secondary p-2 rounded-md">
                  <Icon className="h-5 w-5 text-secondary-foreground" />
+                 console.log("hey");
             </div>
             
             <div>
