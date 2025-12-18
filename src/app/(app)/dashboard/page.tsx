@@ -15,6 +15,7 @@ function NotificationCard({ title, description, time, icon: Icon }: { title: str
             <div className="bg-secondary p-2 rounded-md">
                  <Icon className="h-5 w-5 text-secondary-foreground" />
             </div>
+            
             <div>
                 <p className="font-semibold">{title}</p>
                 <p className="text-sm text-muted-foreground">{description}</p>
